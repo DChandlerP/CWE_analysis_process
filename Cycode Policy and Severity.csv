@@ -1,0 +1,76 @@
+Policy,Default Severity
+Unsanitized dynamic input in OS command,Critical
+Unsanitized external input in SQL query,Critical
+Unsanitized user input in XML External Entity,Critical
+Unsanitized user input in OS command,Critical
+Unsanitized user input in 'eval' type function,Critical
+Invisible bidirectional Unicode characters,Critical
+Usage of insecure HTTP connection,Critical
+Missing secure HTTP server configuration,Critical
+Usage of insecure SMTP connection,Critical
+Usage of naive Socket class to create SSL Socket,Critical
+Unsanitized user input in deserialization method,Critical
+Usage of insecure websocket connection,Critical
+Unsanitized user input in dynamic HTML insertion (XSS),High
+Unsanitized dynamic input in file path,High
+Unsanitized user input in file path,High
+Unsanitized user input in HTTP request (SSRF),High
+Unsanitized user input in HTTP response (XSS),High
+Unsanitized user input in React inner HTML method (XSS),High
+Usage of manual HTML sanitization (XSS),High
+Missing SSL certificate verification,High
+Unsanitized user input in format string,High
+Unsanitized user input in output stream (XSS),High
+Unsanitized user input in raw HTML strings (XSS),High
+Missing TLS validation,High
+Usage of weak Pseudo-Random Number Generator (PRNG),High
+Usage of vulnerable 'serve' function,High
+Missing anti-forgery token attribute for Controller,High
+Missing or permissive SSL hostname verifier,High
+Angular DOM manipulation with unsanitized user input (XSS),High
+Unsanitized use of FileUpload filename,High
+Usage of weak encryption algorithm (DES),High
+Unsanitized user input in 'echo' function (XSS),High
+Unsanitized user input in format string detected,High
+Usage of CBC (Cipher Block Chaining) mode with padding,High
+Unsanitized user input in HTTP send file request,High
+"The software calls free() on a pointer to memory that has a short  lifetime and was not allocated using associated heap allocation  functions such as malloc(), calloc(), or realloc().",High
+Usage of ECB cipher mode,High
+Usage of insufficient random value,Medium
+Unsanitized dynamic input in regular expression,Medium
+Leakage of sensitive information in logger message,Medium
+Missing HTTP Only option in cookie configuration,Medium
+Missing Secure option in cookie configuration,Medium
+Usage of default cookie configuration,Medium
+Usage of trusted and untrusted data inside the same data structure,Medium
+Angular Cross-Site Script Inclusion (XSSi) vulnerability,Medium
+Possible CLRF injection detected,Medium
+Unsanitized user input in XPath,Medium
+Unsanitized user input in redirect,Medium
+Permissive origin in postMessage,Medium
+Missing origin check in message handler,Medium
+Missing Helmet configuration on HTTP headers,Medium
+Missing server configuration to reduce server fingerprinting,Medium
+Usage of Angular DomSanitizer bypass security methods (XSS),Medium
+Usage of Flask debug mode,Medium
+Permissive Access-Control-Allow-Origin configuration,Medium
+Usage of bad hex conversion on digest array,Medium
+Leakage of sensitive data in exception message,Medium
+Usage of weak hashing library (SHA-1),Medium
+Missing authorization for controller class,Medium
+"The software performs a calculation that can produce an integer overflow or wraparound, when the logic assumes that the resulting value will always be larger than the original value",Medium
+Usage of weak hashing library (MD5),Medium
+Usage of vulnerable XML libraries,Medium
+Usage of weak hashing library (CRC32),Medium
+Leakage of sensitive information with 'phpinfo' function,Medium
+Permissive cookie configuration,Medium
+The signal() API should be regarded as deprecated,Medium
+Permissive screenshot option set,Medium
+Leakage of sensitive information to standard output stream,Medium
+Unsanitized user input in Access-Control-Allow-Origin,Medium
+"C standards specify that the results are undefined if a call to sprintf(), snprintf(), vsprintf(), or vsnprintf() would cause copying to take place between objects that overlap (e.g., if the target string array and one of the supplied input arguments refer to the same buffer).",Medium
+Leakage of sensitive information in exception message,Low
+Missing output neutralization for logs,Low
+Unsanitized user input in logger message,Low
+Usage of single iteration variable in range loop,Low
+Leakage of information in logger message,Info
