@@ -72,5 +72,5 @@ python gemini.py
 
 The script will:
 1. Read `cycode_policies.csv`.
-2. Generate a `README_[PolicyName].md` for each row.
+2. Generate a `[PolicyName].md` for each row.
 3. Automatically pause or retry if rate limits are hit.

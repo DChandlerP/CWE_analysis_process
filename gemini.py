@@ -61,15 +61,15 @@ def generate_process_doc_with_backoff(policy_name, severity):
 
     # {policy_name} Triage Guide
     
-    ## 1. Vulnerability 101
-    Briefly explain what this vulnerability is in plain English. Why is it dangerous?
+    ## 1. Weakness 101
+    Briefly explain what this weakness is in plain English. Why is it dangerous?
     
     ## 2. Context Evaluation (The "Is it Real?" Check)
     Teach the junior researcher how to determine if this finding matters based on where the code lives. 
     Provide a checklist to determine if the file is:
-    * **Production Code:** (High priority)
-    * **CI/CD Pipeline Scripts:** (Review for supply chain risks)
-    * **Test/Training Data:** (e.g., fixtures, unit tests, or custom chatbot training data - often false positives)
+    * **Production Code:** (High priority - Focus here)
+    * **CI/CD Pipeline Scripts:** (Low Priority - Ignore)
+    * **Test/Training Data:** (False Positive - Ignore)
     
     ## 3. Step-by-Step Triage Logic
     A numbered list of logical steps to verify if the code is actually vulnerable. 
@@ -93,7 +93,15 @@ def generate_process_doc_with_backoff(policy_name, severity):
             ), 
         )
     )
-    return response.text
+    
+    # Extract text content manually to avoid "thought_signature" warnings
+    final_text = ""
+    if response.candidates and response.candidates[0].content and response.candidates[0].content.parts:
+        for part in response.candidates[0].content.parts:
+            if part.text:
+                final_text += part.text
+            
+    return final_text
 
 def main():
     # Load the CSV
@@ -118,7 +126,7 @@ def main():
             if content:
                 # Sanitize filename
                 safe_filename = "".join([c for c in policy if c.isalpha() or c.isdigit() or c==' ']).rstrip()
-                filename = f"README_{safe_filename.replace(' ', '_')}.md"
+                filename = f"{safe_filename.replace(' ', '_')}.md"
                 
                 with open(filename, "w", encoding='utf-8') as f:
                     f.write(content)
